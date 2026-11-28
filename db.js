@@ -9,11 +9,12 @@ const pool = new Pool({
     port: process.env.DB_PORT,
 });
 
-pool.connect((err) => {
+pool.connect((err, client, release) => {
     if (err) {
         console.error('Gagal terhubung ke PostgreSQL:', err.message);
     } else {
         console.log('Berhasil terhubung ke PostgreSQL (dailybakery_db)');
+        release();
     }
 });
 
