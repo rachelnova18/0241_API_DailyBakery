@@ -194,4 +194,18 @@ const updateOrderStatus = async (id_order, { status_pesanan, status_pembayaran }
     return result.rows[0] || null;
 };
 
-module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus };
+const uploadPaymentProof = async (orderId, userId, buktiBayarUrl) => {
+  const query = `
+    UPDATE orders
+    SET bukti_bayar_url = $1
+    WHERE id_order = $2 AND id_user = $3
+    RETURNING *;
+  `;
+  const result = await pool.query(query, [buktiBayarUrl, orderId, userId]);
+  if (result.rows.length === 0) {
+    throw new Error('Pesanan tidak ditemukan atau bukan milik Anda');
+  }
+  return result.rows[0];
+};
+
+module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus, uploadPaymentProof };
