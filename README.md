@@ -3,7 +3,7 @@
 **Proyek:** DailyBakery API (`0241_API_DailyBakery`)  
 **Pengembang:** Rachel Nova Sari (20240140241)  
 **Tech Stack:** Node.js, Express.js, PostgreSQL, JWT (Access & Refresh Token), bcryptjs  
-**Navigasi:** [Setup Lokal](#-setup-lokal) | [Endpoint API](#-endpoint-api-release-10--auth) | [Week 11](#-week-11)
+**Navigasi:** [Setup Lokal](#-setup-lokal) | [Endpoint API](#-endpoint-api-release-10--auth) | [Week 11](#-week-11)| [Week 14](#-week-14-13-20-desember-2026)
 
 ---
 
@@ -48,3 +48,36 @@ Pada Week 11, pengerjaan backend API **DailyBakery** mencakup inisialisasi serve
 | 4 | `e2ebe4a` | Create README.md | Sun Nov 29 2026 +0700 |
 | 5 | `bff1658` | refactor: sesuaikan skema 6 tabel PostgreSQL dan konfigurasi DB sesuai SRS | Sun Nov 29 2026 +0700 |
 | 6 | `7132f95` | feat: implementasi autentikasi JWT (register, login, refresh, logout) sesuai SRS | Sun Nov 29 2026 +0700 |
+
+---
+
+## 📌 Week 14 (13-20 Desember 2026)
+
+### Ringkasan Eksekutif Week 14
+
+Pada Week 14, pengerjaan backend API **DailyBakery** berfokus pada perapian arsitektur kode menjadi *layered architecture* (`src/`) serta implementasi modul **Manajemen Pesanan (Orders)** dan **Unggah Bukti Pembayaran (Multipart File Upload)**:
+
+1. **Refactoring Layered Architecture (`src/`)**: Pemisahan struktur backend ke dalam folder `routes`, `controllers`, `services`, dan `middlewares` agar kode lebih modular dan mudah dipelihara.
+2. **Modul Pesanan (`orders`)**: Implementasi endpoint pembuatan pesanan (*checkout*), riwayat pesanan pembeli, daftar seluruh pesanan untuk admin (dengan filter status), serta pembaruan status pesanan & pembayaran.
+3. **Upload Bukti Pembayaran (`multer`)**: Instalasi library `multer`, pembuatan middleware penyimpanan file lokal (`upload.middleware.js`), penambahan query `uploadPaymentProof` pada `order.service.js`, handler di `order.controller.js`, serta endpoint `POST /api/orders/:id/payment-proof` pada `order.routes.js`.
+
+**🔌 Endpoint Baru — Orders & Payment Proof**
+
+| Method | Endpoint | Akses | Keterangan |
+| :---: | :--- | :---: | :--- |
+| `POST` | `/api/orders` | Pembeli (JWT) | Membuat pesanan baru (*checkout*) dan memperbarui kuota PO |
+| `GET` | `/api/orders/my` | Pembeli (JWT) | Mengambil daftar riwayat pesanan milik pembeli yang login |
+| `GET` | `/api/orders` | Admin (JWT) | Mengambil seluruh daftar pesanan (mendukung filter `status_pesanan`) |
+| `PATCH` | `/api/orders/:id/status` | Admin (JWT) | Memperbarui `status_pesanan` dan `status_pembayaran` |
+| `POST` | `/api/orders/:id/payment-proof` | Pembeli (JWT) | Mengunggah foto bukti pembayaran (`multipart/form-data`) |
+
+**📜 Daftar Riwayat Commit — Week 14**
+
+| No | Hash Commit | Pesan Commit | Tanggal |
+| :---: | :---: | :--- | :--- |
+| 1 | `6b83e1f` | refactor: rapikan struktur layered architecture src/ dan tambah modul orders | Mon Dec 14 2026 +0700 |
+| 2 | `fbc1990` | chore: install multer for payment proof upload | Sun Dec 20 2026 +0700 |
+| 3 | `1219b1e` | feat: add multer upload middleware for payment proof | Sun Dec 20 2026 +0700 |
+| 4 | `d8b672c` | feat: add uploadPaymentProof service query | Sun Dec 20 2026 +0700 |
+| 5 | `b632c6a` | feat: add uploadPaymentProof controller handler | Sun Dec 20 2026 +0700 |
+| 6 | `aa53e68` | feat: add POST payment-proof endpoint in order routes | Sun Dec 20 2026 +0700 |
