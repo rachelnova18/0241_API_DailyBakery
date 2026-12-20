@@ -64,4 +64,25 @@ const updateOrderStatus = async (req, res) => {
     }
 };
 
-module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus };
+const uploadPaymentProof = async (req, res) => {
+  try {
+    const orderId = req.params.id;
+    const userId = req.user.id_user; // Sesuaikan jika payload JWT kamu pakai req.user.id
+
+    if (!req.file) {
+      return res.status(400).json({ message: 'File bukti bayar wajib diunggah' });
+    }
+
+    const fileUrl = `/uploads/${req.file.filename}`;
+    const updatedOrder = await orderService.uploadPaymentProof(orderId, userId, fileUrl);
+
+    res.status(200).json({
+      message: 'Bukti bayar berhasil diunggah',
+      data: updatedOrder
+    });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+};
+
+module.exports = { createOrder, getMyOrders, getAllOrders, updateOrderStatus, uploadPaymentProof };
