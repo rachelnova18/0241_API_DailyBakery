@@ -1,9 +1,16 @@
 const express = require('express');
 const router = express.Router();
 
-router.use('/auth', require('./auth.routes'));
-router.use('/products', require('./product.routes'));
-router.use('/po-schedules', require('./po.routes'));
-router.use('/orders', require('./order.routes'));
+const authRoutes = require('./auth.routes');
+const productRoutes = require('./product.routes');
+const poRoutes = require('./po.routes');
+const orderRoutes = require('./order.routes');
+const reviewRoutes = require('./review.routes'); // <-- tambahkan ini
+
+router.use('/auth', authRoutes);
+router.use('/products', productRoutes);
+router.use('/po-schedules', poRoutes);
+router.use('/orders', orderRoutes);
+router.use('/reviews', reviewRoutes); // <-- tambahkan ini
 
 module.exports = router;
